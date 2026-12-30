@@ -1,0 +1,4 @@
+# Guests' photos stay on the laptop
+photos/
+.claude/
+.DS_Store

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5c1128">
+<title>Happy New Year</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+<main>
+  <header>
+    <h1 id="title">Happy New Year</h1>
+    <button id="open-settings" class="quiet">Settings</button>
+  </header>
+
+  <section id="booth">
+    <div id="stage">
+      <video id="video" playsinline muted autoplay></video>
+      <img id="live" alt="" hidden>
+      <p id="notice" hidden></p>
+      <div id="count" aria-live="assertive"></div>
+    </div>
+    <ol id="slots" aria-label="Your photos"></ol>
+    <div id="controls">
+      <button id="start" class="go">Take 4 photos</button>
+      <button id="flip" class="quiet" hidden>Switch camera</button>
+      <p id="status" role="status"></p>
+    </div>
+  </section>
+
+  <section id="result">
+    <img id="strip" alt="Your finished photo strip">
+    <div id="actions">
+      <fieldset class="choice">
+        <legend>Look</legend>
+        <label><input type="radio" name="look" value="color" checked><span>Color</span></label>
+        <label><input type="radio" name="look" value="bw"><span>Black and white</span></label>
+      </fieldset>
+      <button id="print" class="go" hidden>Print</button>
+      <button id="share" class="go" hidden>Save or share</button>
+      <button id="again" class="quiet">Start over</button>
+      <p id="result-status" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<div id="flash" aria-hidden="true"></div>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <label>Text on the strip <input id="s-event" maxlength="40" placeholder="Happy New Year"></label>
+    <fieldset class="swatches"><legend>Strip color</legend><div id="s-colors"></div></fieldset>
+    <label>Countdown
+      <select id="s-seconds"><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="8">8 seconds</option></select>
+    </label>
+    <label>Camera <select id="s-camera"></select></label>
+    <div id="usb-only">
+      <label>Preview from <select id="s-preview"></select></label>
+      <label>Fire the shutter early by
+        <select id="s-lead"><option value="0">0 seconds</option><option value="500">0.5 seconds</option><option value="1000">1 second</option><option value="1500">1.5 seconds</option><option value="2000">2 seconds</option><option value="3000">3 seconds</option></select>
+      </label>
+      <p class="hint">USB cameras take a moment to respond. Raise this if photos are taken after the countdown ends.</p>
+    </div>
+    <p class="hint" id="usb-hint"></p>
+    <div id="laptop-only">
+      <label>Printing <select id="s-printTo"></select></label>
+      <div id="print-only"><label>Sheets per print <select id="s-copies"><option>1</option><option>2</option><option>3</option></select></label>
+      <p class="hint">Each 4×6 sheet has two strips. Cut it down the middle.</p></div>
+      <button type="button" id="reveal" class="quiet">Open photos folder</button>
+      <button type="button" id="refresh" class="quiet">Look for cameras again</button>
+    </div>
+    <button class="go">Done</button>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
