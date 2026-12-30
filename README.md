@@ -4,12 +4,12 @@ Takes four photos with a countdown and makes a 2×6 inch strip. One page, two wa
 
 ## On phones
 
-Put the `public` folder on any static web host with https (browsers only allow the camera over https).
-Guests open the link, take photos, and save or share the strip. Photos stay on their phone.
+Open https://rnvllflores.github.io/photobooth/ on any phone, take photos, and save or share the strip.
+Photos stay on the phone. Every push to `main` that changes `public` updates the page.
 
 Set the text and strip color in the link:
 
-    https://your-site.example/?event=Sam%20%26%20Alex&color=pink
+    https://rnvllflores.github.io/photobooth/?event=Sam%20%26%20Alex&color=pink
 
 Colors: white, black, blue, pink, yellow.
 
