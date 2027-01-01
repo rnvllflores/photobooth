@@ -216,8 +216,8 @@ function composeStrip(bw) {
   ctx.fillRect(0, 0, 600, 1800);
   shots.forEach((img, i) => {
     const y = 36 + i * 380;
-    drawCover(ctx, img, 30, y, 540, 360);
-    if (bw) grayscale(ctx, 30, y, 540, 360);
+    drawCover(ctx, img, 165, y, 270, 360); // 3:4 portrait, the same shape as the preview
+    if (bw) grayscale(ctx, 165, y, 270, 360);
   });
   ctx.fillStyle = ['black', 'blue'].includes(settings.color) ? '#fff' : '#5c1128';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
