@@ -1,6 +1,6 @@
 # Photobooth
 
-Takes four photos with a countdown and makes a 2×6 inch strip. One page, two ways to use it.
+Takes four photos with a countdown and makes a photo strip. One page, two ways to use it.
 
 ## On phones
 

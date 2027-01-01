@@ -190,7 +190,8 @@ async function shoot() {
   }
 }
 
-// ---------- the strip: 2×6 inches at 300 dpi ----------
+// ---------- the strip: four square photos with an even border, 6 inches tall at 300 dpi ----------
+const STRIP = { width: 460, height: 1800, border: 35, photo: 390, gap: 18 };
 function drawCover(ctx, img, x, y, w, h) {
   const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
   const sw = w / scale, sh = h / scale;
@@ -209,24 +210,25 @@ function grayscale(ctx, x, y, w, h) {
 
 function composeStrip(bw) {
   const canvas = document.createElement('canvas');
-  canvas.width = 600; canvas.height = 1800;
+  canvas.width = STRIP.width; canvas.height = STRIP.height;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingQuality = 'high';
   ctx.fillStyle = COLORS[settings.color] || COLORS.white;
-  ctx.fillRect(0, 0, 600, 1800);
+  ctx.fillRect(0, 0, STRIP.width, STRIP.height);
   shots.forEach((img, i) => {
-    const y = 36 + i * 380;
-    drawCover(ctx, img, 165, y, 270, 360); // 3:4 portrait, the same shape as the preview
-    if (bw) grayscale(ctx, 165, y, 270, 360);
+    const { border: x, photo } = STRIP;
+    const y = STRIP.border + i * (photo + STRIP.gap);
+    drawCover(ctx, img, x, y, photo, photo);
+    if (bw) grayscale(ctx, x, y, photo, photo);
   });
   ctx.fillStyle = ['black', 'blue'].includes(settings.color) ? '#fff' : '#5c1128';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const font = '"Futura", "Jost", "Century Gothic", system-ui, sans-serif';
   let size = 60;
-  do { ctx.font = `700 ${size}px ${font}`; size -= 2; } while (ctx.measureText(eventName()).width > 530 && size > 18);
-  ctx.fillText(eventName(), 300, 1640);
-  ctx.font = `500 28px ${font}`;
-  ctx.fillText(new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }), 300, 1706);
+  do { ctx.font = `700 ${size}px ${font}`; size -= 2; } while (ctx.measureText(eventName()).width > STRIP.photo && size > 18);
+  ctx.fillText(eventName(), STRIP.width / 2, 1704);
+  ctx.font = `500 24px ${font}`;
+  ctx.fillText(new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }), STRIP.width / 2, 1753);
   return canvas;
 }
 
@@ -243,7 +245,9 @@ async function renderStrip() {
     const sheet = document.createElement('canvas');
     sheet.width = 1200; sheet.height = 1800;
     const ctx = sheet.getContext('2d');
-    ctx.drawImage(strip, 0, 0); ctx.drawImage(strip, 600, 0);
+    ctx.fillStyle = COLORS[settings.color] || COLORS.white;
+    ctx.fillRect(0, 0, 1200, 1800);
+    for (const left of [0, 600]) ctx.drawImage(strip, left + (600 - STRIP.width) / 2, 0);
     await upload('strip', blob);
     await upload('print', await toBlob(sheet));
   }
